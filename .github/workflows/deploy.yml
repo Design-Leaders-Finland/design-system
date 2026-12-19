@@ -53,7 +53,7 @@ jobs:
         run: cp ../netlify.toml build/web/
 
       - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@2304451b4038577aa079e27936cc520845d25345 # v4
+        uses: nwtgck/actions-netlify@d22a32a27c918fe470bbc562e984f80ec48c2668 # v4.0.0
         with:
           publish-dir: "widgetbook/build/web" # Does not follow default working-directory
           production-branch: main
