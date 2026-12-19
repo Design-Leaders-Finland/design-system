@@ -2,6 +2,7 @@
 
 The Design System of Design Leaders Finland in-house provided apps.
 
+[![Deploy](https://github.com/Design-Leaders-Finland/design-system/actions/workflows/deploy.yml/badge.svg)](https://github.com/Design-Leaders-Finland/design-system/actions/workflows/deploy.yml)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/d36dc6ec-951d-4e67-92c4-850d74c94650/deploy-status)](https://app.netlify.com/projects/design-leaders-design-system/deploys)
 
 ## Features
@@ -111,16 +112,27 @@ The widgetbook is automatically deployed to Netlify on every push to `main` bran
 
 ## Development
 
+Prerequisites: Flutter `>=3.47.2` with Dart `^3.13.2`.
+
 ```bash
 # Get dependencies
 flutter pub get
+
+# Format source
+dart format --set-exit-if-changed .
 
 # Run static analysis
 flutter analyze
 
 # Run tests
 flutter test
+
+# Build the Widgetbook release
+cd widgetbook
+flutter build web --release --wasm
 ```
+
+Widgetbook deployment is performed by `.github/workflows/deploy.yml` on pushes to `main`. Publish package releases by tagging a reviewed commit and pin consumers to a tag or commit rather than an unreviewed branch.
 
 ## License
 
