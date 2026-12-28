@@ -518,8 +518,9 @@ WidgetbookCategory get inputsCategory => category('Selection & Input', [
     );
     final options = k.iterable.segmented<String>(
       label: 'Options',
-      options: const ['Apple', 'Apricot', 'Banana', 'Cherry', 'Date'],
-      initialOption: const ['Apple', 'Apricot', 'Banana', 'Cherry', 'Date'],
+      // More options than this overflow the knob panel.
+      options: const ['Apple', 'Apricot', 'Banana', 'Cherry'],
+      initialOption: const ['Apple', 'Apricot', 'Banana', 'Cherry'],
       emptySelectionAllowed: false,
     );
     return SizedBox(

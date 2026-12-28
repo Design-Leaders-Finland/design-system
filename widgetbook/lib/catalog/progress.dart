@@ -185,7 +185,7 @@ WidgetbookCategory get progressCategory => category('Progress', [
     return DemoState<int>(
       initial: 0,
       builder: (context, step, setStep) => SizedBox(
-        width: 360,
+        width: 400,
         child: Stepper(
           type: type,
           currentStep: step,
