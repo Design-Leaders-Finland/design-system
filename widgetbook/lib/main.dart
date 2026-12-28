@@ -1,5 +1,8 @@
 import 'package:design_leaders_system/design_leaders_system.dart';
-import 'package:flutter/material.dart';
+// Widgetbook's own chrome is still built on the SDK's Material library.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as chrome show ThemeMode;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import 'catalog/material_catalog.dart';
@@ -9,10 +12,11 @@ import 'theme_mode_store.dart';
 
 // Web-only Widgetbook gallery for the Design Leaders Finland design system.
 //
-// `Widgetbook.material` boots a Material-flavoured Widgetbook: every use case is
-// wrapped by `materialAppBuilder`, so it already has a `Navigator` and
-// `ScaffoldMessenger` for the overlays used across the catalog (dialogs, bottom
-// sheets, snack bars, date/time pickers, …).
+// Widgetbook's chrome still uses the SDK's Material library, while the catalog
+// uses `material_ui`. The two do not share themes or localizations, so
+// `appBuilder` wraps every use case in a `material_ui` `MaterialApp`. Its
+// `Scaffold` provides the `Navigator` and `ScaffoldMessenger` for the overlays
+// used across the catalog (dialogs, bottom sheets, snack bars, pickers, …).
 //
 // Theming is driven by a `ThemeAddon<ThemeMode>` offering System / Light / Dark.
 // Unlike `MaterialThemeAddon` (which stores a fixed `ThemeData` per entry), this
@@ -81,21 +85,31 @@ class _WidgetbookAppState extends State<_WidgetbookApp> {
       headerPadding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       // Themes the Widgetbook chrome (and therefore the home page); kept in
       // sync with the addon's live selection by `_PersistThemeMode` below.
-      themeMode: _themeMode,
+      themeMode: chrome.ThemeMode.values.byName(_themeMode.name),
+      appBuilder: (context, child) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        // Overlays such as snack bars sit outside the addon theme, so the app
+        // has to follow the toolbar selection too.
+        themeMode:
+            _selectedMode(WidgetbookState.of(context)) ?? widget.initialMode,
+        home: Scaffold(body: SizedBox.expand(child: child)),
+      ),
       addons: [
         ThemeAddon<ThemeMode>(
           themes: themes,
           initialTheme: initialTheme,
           themeBuilder: (context, mode, child) {
             final data = _resolveThemeData(context, mode);
+            // A `Material`, not a `ColoredBox`, so that tiles have a surface
+            // to paint their background and ink splashes on.
             return Theme(
               data: data,
-              child: ColoredBox(
+              child: Material(
                 color: data.scaffoldBackgroundColor,
-                child: DefaultTextStyle(
-                  style: data.textTheme.bodyMedium!,
-                  child: child,
-                ),
+                textStyle: data.textTheme.bodyMedium,
+                child: child,
               ),
             );
           },
@@ -128,6 +142,17 @@ ThemeMode _modeFromStore(String? stored) => switch (stored) {
   _ => ThemeMode.system,
 };
 
+/// The mode picked in the toolbar, or `null` when the URL does not name one.
+ThemeMode? _selectedMode(WidgetbookState state) {
+  // The Theme addon group is `slugify('Theme')` == 'theme'; its single field
+  // ('name') holds the selected theme's label.
+  final label = FieldCodec.decodeQueryGroup(state.queryParams['theme'])['name'];
+  for (final entry in _themeLabels.entries) {
+    if (entry.value == label) return entry.key;
+  }
+  return null;
+}
+
 /// Resolves the design system [ThemeData] for [mode], following the platform
 /// brightness when [mode] is [ThemeMode.system].
 ThemeData _resolveThemeData(BuildContext context, ThemeMode mode) {
@@ -158,27 +183,13 @@ class _PersistThemeMode extends WidgetbookIntegration {
 
   @override
   void onChange(WidgetbookState state) {
-    // The Theme addon group is `slugify('Theme')` == 'theme'; its single field
-    // ('name') holds the selected theme's label.
-    final label = FieldCodec.decodeQueryGroup(
-      state.queryParams['theme'],
-    )['name'];
-    if (label == null) return;
-
-    final normalized = label.toLowerCase();
-    ThemeMode? mode;
-    for (final candidate in ThemeMode.values) {
-      if (candidate.name == normalized) {
-        mode = candidate;
-        break;
-      }
-    }
+    final mode = _selectedMode(state);
     if (mode == null) return;
 
     onModeChanged(mode);
 
-    if (label == _lastSaved) return;
-    _lastSaved = label;
-    saveThemeMode(normalized);
+    if (mode.name == _lastSaved) return;
+    _lastSaved = mode.name;
+    saveThemeMode(mode.name);
   }
 }

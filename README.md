@@ -42,10 +42,18 @@ dependencies:
 
 Using the `https` instead of `ssh` is possible as long as the repository is public.
 
+The theme and widgets are built on [`material_ui`](https://pub.dev/packages/material_ui), not on
+`package:flutter/material.dart`. Your app has to use it too, because the two libraries' types
+(such as `ThemeData`) are not interchangeable:
+
+```bash
+flutter pub add material_ui
+```
+
 ### Example
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:design_leaders_system/design_leaders_system.dart';
 
 void main() {
@@ -112,7 +120,7 @@ The widgetbook is automatically deployed to Netlify on every push to `main` bran
 
 ## Development
 
-Prerequisites: Flutter `>=3.47.2` with Dart `^3.13.2`.
+Prerequisites: Flutter `>=3.50.4` with Dart `^3.14.4`.
 
 ```bash
 # Get dependencies

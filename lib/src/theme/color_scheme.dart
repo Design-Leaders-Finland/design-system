@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show ColorScheme, Brightness, ThemeExtension, Color;
 import 'package:flutter/foundation.dart' show immutable;
 

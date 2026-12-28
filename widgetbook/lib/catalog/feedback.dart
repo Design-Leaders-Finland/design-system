@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import 'common.dart';
@@ -147,6 +147,8 @@ WidgetbookCategory get feedbackCategory => category('Feedback & Overlays', [
     );
     return FilledButton(
       onPressed: () => showDialog<void>(
+        // The root navigator is Widgetbook's, outside the material_ui app.
+        useRootNavigator: false,
         context: context,
         builder: (dialogContext) => AlertDialog(
           icon: hasIcon ? const Icon(Icons.warning_amber) : null,
@@ -222,6 +224,8 @@ WidgetbookCategory get feedbackCategory => category('Feedback & Overlays', [
     );
     return FilledButton(
       onPressed: () => showDialog<void>(
+        // The root navigator is Widgetbook's, outside the material_ui app.
+        useRootNavigator: false,
         context: context,
         builder: (dialogContext) => SimpleDialog(
           title: Text(title),
@@ -297,6 +301,8 @@ WidgetbookCategory get feedbackCategory => category('Feedback & Overlays', [
     );
     return FilledButton(
       onPressed: () => showDialog<void>(
+        // The root navigator is Widgetbook's, outside the material_ui app.
+        useRootNavigator: false,
         context: context,
         builder: (dialogContext) => Dialog(
           elevation: elevation,
@@ -527,6 +533,8 @@ WidgetbookCategory get feedbackCategory => category('Feedback & Overlays', [
     return FilledButton(
       onPressed: () async {
         final date = await showDatePicker(
+          // The root navigator is Widgetbook's, outside the material_ui app.
+          useRootNavigator: false,
           context: context,
           initialDate: initialDate,
           firstDate: DateTime(2000),
@@ -568,6 +576,8 @@ WidgetbookCategory get feedbackCategory => category('Feedback & Overlays', [
     return FilledButton(
       onPressed: () async {
         final time = await showTimePicker(
+          // The root navigator is Widgetbook's, outside the material_ui app.
+          useRootNavigator: false,
           context: context,
           initialTime: TimeOfDay(hour: hour, minute: minute),
           initialEntryMode: entryMode,

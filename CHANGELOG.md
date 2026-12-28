@@ -1,5 +1,16 @@
 # Changelog for the Design Leaders System
 
+## 0.2.0 (2026-12-28)
+
+### Breaking changes
+
+- The theme and widgets now use `package:material_ui` instead of `package:flutter/material.dart`. Apps must move to `material_ui` as well: `AppTheme` returns `material_ui`'s `ThemeData`, and the widgets look up its `Theme`.
+- Requires Flutter `>=3.50.4` and Dart `^3.14.4`.
+
+### Widgetbook
+
+- Use cases now run inside a `material_ui` app. This also fixes snack bars, which failed to show because there was no `Scaffold` to hold them.
+
 ## 0.1.0 (2026-08-22)
 
 Initial release of the Design Leaders Finland design system, a Flutter package for building consistent in-house apps. It bundles design tokens, a Material 3 based theme, a set of shared widgets, and a reference web app that can be browsed live on Netlify.

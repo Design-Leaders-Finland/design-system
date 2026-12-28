@@ -1,5 +1,8 @@
 import 'package:design_leaders_system/design_leaders_system.dart';
-import 'package:flutter/material.dart';
+// Widgetbook's own chrome is still built on the SDK's Material library.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as chrome show Brightness, Theme;
+import 'package:material_ui/material_ui.dart';
 
 // ── Widgetbook home ──────────────────────────────────────────────────────────
 //
@@ -18,7 +21,8 @@ class DesignSystemHome extends StatelessWidget {
     // `Theme.of` here reads Widgetbook's own light/dark theme (the home is not
     // covered by the addon theme), so we mirror its brightness with the design
     // system theme.
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark =
+        chrome.Theme.of(context).brightness == chrome.Brightness.dark;
     return Theme(
       data: isDark ? AppTheme.darkTheme : AppTheme.lightTheme,
       child: const _HomeBody(),
@@ -183,7 +187,7 @@ class _TechSpec extends StatelessWidget {
 
   static const _rows = <(String, String)>[
     ('Framework', 'Flutter · Material 3 · Dart'),
-    ('Runtime', 'Flutter 3.47 · Dart 3.13'),
+    ('Runtime', 'Flutter 3.50 · Dart 3.14'),
     ('Gallery', 'Widgetbook v3 · web only · manual API (no codegen)'),
     (
       'Theming',

@@ -9,6 +9,8 @@
 import 'package:design_widgetbook/catalog/material_catalog.dart';
 import 'package:design_widgetbook/gallery_header.dart';
 import 'package:design_widgetbook/home.dart';
+// Widgetbook's own chrome is still built on the SDK's Material library.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';

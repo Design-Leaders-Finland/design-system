@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import 'common.dart';
@@ -339,7 +339,8 @@ WidgetbookCategory get actionsCategory => category('Actions', [
       position: position,
       elevation: elevation,
       color: color,
-      icon: Icon(icon),
+      // The button accepts an icon or a child, not both.
+      icon: useIcon ? Icon(icon) : null,
       onSelected: (value) => showDemoSnack(context, 'Selected "$value"'),
       itemBuilder: (context) => const [
         PopupMenuItem(value: 'Cut', child: Text('Cut')),
